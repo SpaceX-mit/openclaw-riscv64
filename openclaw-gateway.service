@@ -1,0 +1,24 @@
+[Unit]
+Description=OpenClaw Gateway Service
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/home/bianbu/aitest/openclaw260309/test-cmd-install/openclaw
+ExecStart=/home/bianbu/aitest/openclaw260309/test-cmd-install/openclaw/openclaw.mjs gateway run --bind loopback --port 18789
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/home/bianbu/.openclaw/logs/gateway.log
+StandardError=append:/home/bianbu/.openclaw/logs/gateway.log
+
+# 环境变量
+Environment="NODE_ENV=production"
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+
+# 安全设置（可选）
+# PrivateTmp=yes
+# NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
